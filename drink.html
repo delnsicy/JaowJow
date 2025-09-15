@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Drink</title>
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css" />
+    <style>
+        @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap");
+
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            list-style-type: none;
+            text-decoration: none;
+        }
+
+        :root {
+            --primary: #ec994b;
+            --white: #ffffff;
+            --bg: #f5f5f5;
+        }
+
+        html {
+            font-size: 62.5%;
+            font-family: "Montserrat", sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        @media (min-width: 1440px) {
+            html {
+                zoom: 1.5;
+            }
+        }
+
+        @media (min-width: 2560px) {
+            html {
+                zoom: 1.7;
+            }
+        }
+
+        @media (min-width: 3860px) {
+            html {
+                zoom: 2.5;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            width: 1.3rem;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            border-radius: 1rem;
+            background: #797979;
+            transition: all 0.5s ease-in-out;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #222224;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f9f9f9;
+        }
+
+        body {
+            font-size: 1.6rem;
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 120rem;
+            padding: 0 1rem;
+            margin: 0 auto;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .section-subheading {
+            font-size: 1rem;
+            color: var(--back);
+            padding: 2rem 1rem;
+            margin-bottom: -3rem;
+            margin-top: 5rem;
+            
+        }
+
+        .section-heading {
+            font-size: 3rem;
+            color: #9c4b28;
+            padding: 2rem 0;
+        }
+
+        #tranding {
+            padding: 0;
+            height: 69vh;
+            background-image: url('img/bgsweet.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .tranding-slider {
+            height: 80%;
+        }
+
+        .tranding-slide {
+          width: 100%;
+          max-width: 300px;
+          margin: auto;
+          position: relative;
+          border-radius: 1rem;
+          overflow: hidden; /* Hide any overflow content */
+      }
+      
+      .tranding-slide .tranding-slide-img img {
+          width: 100%;
+          height: auto;
+          border-radius: 1rem;
+          object-fit: cover;
+      }
+      
+      .tranding-slide .tranding-slide-content {
+          width: 100%;
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          background: #9c4b28;
+          opacity: 0.8;
+          color: var(--white);
+          padding: 1rem;
+          box-sizing: border-box; /* Include padding and border in width */
+          border-radius: 0 0 1rem 1rem;
+          display: flex;
+          flex-direction: column;
+          gap: 0.5rem; /* Space between elements */
+      }
+      
+      .food-price {
+          font-size: 1.2rem;
+      }
+      
+      .food-name {
+          font-size: 1.4rem;
+          margin: 0;
+      }
+      
+      .food-rating {
+          font-size: 0.9rem;
+      }
+      
+      .swiper-pagination {
+          position: relative;
+          bottom: 1rem;
+          width: 100%;
+          text-align: center;
+          margin-top: 2rem;
+      }
+      
+      .swiper-pagination .swiper-pagination-bullet {
+          filter: drop-shadow(0px 8px 24px rgba(18, 28, 53, 0.1));
+      }
+      
+      .swiper-pagination .swiper-pagination-bullet-active {
+          background: var(--primary);
+      }
+
+    .navbar {
+    width: 85%;
+    margin: auto;
+    padding: 20px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #9c4b28;
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 12px;
+
+}
+
+.logo {
+    width: 200px;
+    padding: 0 50px; /* เพิ่มพื้นที่ด้านซ้ายและขวาของโลโก้ */
+    cursor: pointer;
+}
+.navbar ul {
+    display: flex;
+    list-style-type: none;
+}
+.navbar ul li {
+    list-style: none;
+    display: inline-block;
+    margin: 0 20px;
+    position: relative;
+}
+.navbar ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+.navbar ul li::after {
+    content: '';
+    height: 3px;
+    width: 0%;
+    background: #fdfdfd;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.5s;
+}
+.navbar ul li:hover::after {
+    width: 100%;
+}
+
+.navbar ul .dropdown {
+    font-size: 10px;
+    position: absolute;
+    width: 120px;
+    height: 110px;
+    background-color: #9c4b28;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    opacity: 0;
+    z-index: -1; 
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+    display: block;
+}
+
+.navbar ul li:hover .dropdown {
+    display: block;
+    opacity: 0.8;
+    z-index: 999;
+    transform: translateY(0);
+}
+
+.dropdown li {
+    list-style: none;
+    padding: 10px 20px;
+}
+
+.dropdown li a {
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: block;
+}
+
+.footer {
+    width: 85%;
+    margin: auto;
+    padding: 20px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #9c4b28;
+    height: 80px;
+    width: 100%;
+    right: 0;
+    z-index: 1;
+    bottom: 0;
+    }
+
+  .footer-logo {
+    width: 205px;
+    padding: 0 50px; /* เพิ่มพื้นที่ด้านซ้ายและขวาของโลโก้ */
+    cursor: pointer;
+  }
+
+  .footer-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-images {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .footer-images img {
+    height: 15px;
+    width: auto;
+  }
+
+  .contact-us, .address, .copyright, .hours {
+    margin: 20;
+    font-size: 9px;
+    line-height: 1.5;
+  }
+  
+  
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; 
+    font-size: 9px;
+    margin-right: 60px; 
+  }
+
+  .footer-links p {
+    margin: 4px 0;
+  }
+
+  .footer-hours {
+    text-align: right; 
+    font-size: 9px;
+    margin-right: 20px;
+  }
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    width: 120%;
+  }
+    </style>
+</head>
+
+<body>
+    <!-- สร้างเมนูเนวิเกชั่นบาร์ -->
+<div class="navbar">
+    <a href="index.html#home">
+    <img src="img/logo2.png" class="logo">
+</a>
+    <ul>
+        <li><a href="index.html#menu">MENU</a>
+            <ul class="dropdown">
+                <li><a href="sweet.html">sweet</a></li>
+                <li><a href="savory.html">savory</a></li>
+                <li><a href="drink.html">drink</a></li>
+            </ul>
+        </li>
+        <li><a href="index.html#pro">PROMOTION</a></li>
+        <li><a href="index.html#us">ABOUT US</a></li>
+        <li><a href="index.html#contact">CONTACT US</a></li>
+    </ul>
+  </div>
+  <!-- สร้างเมนูเนวิเกชั่นบาร์ -->
+    <section id="tranding">
+        <div class="container">
+            <h3 class="text-center section-subheading">- MENU -</h3>
+            <h1 class="text-center section-heading">DRINK</h1>
+        </div>
+        <div class="container">
+            <div class="swiper tranding-slider">
+                <div class="swiper-wrapper">
+                    <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d1.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">12฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    M-150
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>ครื่องดื่มชูกำลังไม่อัดลมให้พลังงานเพิ่มความสดชื่น <br>
+                                        รสชาติหวานกำลังดี หอมกลิ่นน้ำผึ้ง</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                    <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d2.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">17฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    กาแฟเบอดี้-โรบัสต้า
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>กาแฟปรุงสำเร็จพร้อมดื่ม โรบัสต้า เข้มข้นลงตัว</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                    <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d3.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">17฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    กาแฟเบอดี้-เอสเปรสโซ
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>กาแฟปรุงสำเร็จพร้อมดื่ม เบอร์ดี้ กาแฟรสชาติเข้มข้น <br>
+                                        กลมกล่อม หอมกลิ่นกาแฟเอสเปรสโซแท้</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                    <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d4.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">5฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    น้ำดื่ม
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>น้ำดื่มเย็นชื่นใจ สดชื่นและช่วยดับกระหายได้อย่างรวดเร็ว</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                    <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d5.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">12฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    นมแลคตาซอย
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>แลคตาซอย นมถั่วเหลือยูเอชที รสหวานออริจินัล <br>
+                                    น้ำนมถั่วเหลืองสูตรสองพลังโปรตีน</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                     <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d6.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">12฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    นมไวตามิลค์
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>ไวตามิลค์ นมถั่วเหลือง สูตรออริจินัล <br>
+                                        นมถั่วเหลืองรสชาติกลมกล่อม มีคุณค่าวิตามินและแร่ต่างๆ </p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                     <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d7.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">12฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    โออิชิ กรีนที
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>รสชาติของชาเขียวที่ผสมผสานกับกลิ่นหอมของข้าวญี่ปุ่น</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                     <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d8.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">13฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    unif fresh
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>น้ำผักผลไม้เพื่อสุขภาพทีดีอย่างยูนิฟ เฟรช <br>
+                                        น้ำผักผลไม้รวมผสมผักใบเขียว 40%</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                     <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d9.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">13฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    นมโฟร์โมสต์
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>ฟร์โมสต์ นมโคสดแท้ 100%<br>
+                                        ผ่านขั้นตอนการผลิตที่ได้มาตรฐาน อุดมไปด้วยแคลเซียมและวิตามิน</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                     <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d10.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">13฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    นมเปรี้ยว ตราดัชมิลล์ 
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>โยเกิร์ตพร้อมดื่มที่ผลิตจากนมโคและน้ำผลไม้แท้ <br>
+                                    ผสานคุณประโยชน์ 4 ชนิด จุลินทรีย์โยเกิร์ต และ กรดอะมิโน</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                     <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d11.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">25฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    น้ำส้มคั้นสด
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>น้ำส้มคั้นสดหอมหวานและเปรี้ยวกำลังดี <br>
+                                        สดชื่นและเต็มไปด้วยวิตามิน C ที่ช่วยเติมพลังให้วันใหม่</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                     <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d12.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">20฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    น้ำใบเตย
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>น้ำใบเตยหอมสดชื่น กลิ่นหอมใบเตย รสหวานละมุน <br>
+                                        ช่วยเพิ่มความสดชื่นและผ่อนคลาย</p>
+                                </h3>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                     <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d13.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">20฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    น้ำเก๊กฮวย
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>น้ำเก๊กฮวยหอมละมุนและรสชาติหวานอ่อนๆ <br>
+                                    มีคุณสมบัติช่วยคลายร้อนและทำให้รู้สึกสดชื่น</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+                    <!-- Slide-start -->
+                    <div class="swiper-slide tranding-slide">
+                        <div class="tranding-slide-img">
+                            <img src="img/d14.jpg" alt="Tranding">
+                        </div>
+                        <div class="tranding-slide-content">
+                            <h1 class="food-price">20฿</h1>
+                            <div class="tranding-slide-content-bottom">
+                                <h2 class="food-name">
+                                    น้ำกระเจี๊ยบ
+                                </h2>
+                                <h3 class="food-rating">
+                                    <p>น้ำกระเจี้ยวรสเปรี้ยวหวานชื่นใจ หอมกลิ่นดอกกระเจี้ยบและมีสีแดงสดใส <br>
+                                         ช่วยดับกระหายและเพิ่มความสดชื่น</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide-end -->
+        
+                  </div>
+
+                  <div class="tranding-slider-control">
+                    <div class="swiper-button-prev slider-arrow">
+                      <ion-icon name="arrow-back-outline"></ion-icon>
+                    </div>
+                    <div class="swiper-button-next slider-arrow">
+                      <ion-icon name="arrow-forward-outline"></ion-icon>
+                    </div>
+                    <div class="swiper-pagination"></div>
+                  </div>
+        
+                </div>
+              </div>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  <script src="https://unpkg.com/swiper@8/swiper-bundle.min.js"></script>
+   <!-- โค้ดกำหนดค่าของ Swiper slider -->
+   <script>
+      var TrandingSlider = new Swiper('.tranding-slider', {
+          effect: 'coverflow',
+          grabCursor: true,
+          centeredSlides: true,
+          loop: true,
+          slidesPerView: 'auto',
+          coverflowEffect: {
+              rotate: 0,
+              stretch: 0,
+              depth: 100,
+              modifier: 2.5,
+          },
+          pagination: {
+              el: '.swiper-pagination',
+              clickable: true,
+          },
+          navigation: {
+              nextEl: '.swiper-button-next',
+              prevEl: '.swiper-button-prev',
+          }
+      });
+  </script>
+
+   <!-- ส่วนท้าย -->
+<footer class="footer">
+    <div class="footer-container">
+      <img src="img/logo2.png" alt="Logo" class="footer-logo"/>
+      <div class="footer-content">
+        <p class="contact-us">ติดต่อเรา</p>
+        <div class="footer-images">
+          <img src="img/Ig.png" alt="Instagram" />
+          <img src="img/Facebook.png" alt="Facebook" />
+          <img src="img/LINE.png" alt="LINE" />
+        </div>
+        <p class="address">
+          ที่อยู่: 1 ถนน อู่ทองนอก แขวงดุสิต เขตดุสิต กรุงเทพมหานคร 10300
+        </p>
+        <p class="copyright">
+          Copyright &copy; กลุ่มนักศึกษาวิทยาการคอมพิวเตอร์ 2024
+        </p>
+      </div>
+      <div class="footer-links">
+        <p><a href="#menu" style="color: white; text-decoration: none;">เมนู</a></p>
+        <p><a href="#pro" style="color: white; text-decoration: none;">โปรโมชั่น</a></p>
+        <p><a href="#us" style="color: white; text-decoration: none;">เกี่ยวกับเรา</a></p>
+        <p><a href="#contact" style="color: white; text-decoration: none;">ติดต่อเรา</a></p>
+      </div>
+      <div class="footer-hours">
+        <p>วันเวลาเปิด - ปิด</p>
+        <p>วันจันทร์ - วันศุกร์: 06:00 น. - 16:00 น.</p>
+        <p>วันเสาร์ - วันอาทิตย์: 07:00 น. - 16:00 น.</p>
+      </div>
+    </div>
+  </footer>
+<!-- สิ้นสุดส่วนท้าย -->
+</body>
+
+</html>

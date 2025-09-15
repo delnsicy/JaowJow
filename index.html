@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jaow Jow</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://unpkg.com/swiper@8/swiper-bundle.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Taviraj:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <div class="Home">
+        <!-- สร้างเมนูเนวิเกชั่นบาร์ -->
+        <div class="navbar">
+            <a href="#home">
+                <img src="img/logo2.png" class="logo">
+            </a>
+            <ul>
+                <li><a href="#menu">MENU</a>
+                    <ul class="dropdown">
+                        <li><a href="sweet.html">sweet</a></li>
+                        <li><a href="savory.html">savory</a></li>
+                        <li><a href="drink.html">drink</a></li>
+                    </ul>
+                </li>
+                <li><a href="#pro">PROMOTION</a></li>
+                <li><a href="#us">ABOUT US</a></li>
+                <li><a href="#contact">CONTACT US</a></li>
+            </ul>
+        </div>
+        <div class="content"id="home">
+            <h1>"Taste the Love in Every Bite"</h1>
+            <p>ที่พบกับขนมอบสดใหม่และอร่อยทุกวัน <br>
+                ที่ทำด้วยความรักและวัตถุดิบคุณภาพสูง <br>
+                มาสัมผัสความหวานละมุนและความอบอุ่น<br>
+                ได้ที่เจ้าจอมเบเกอรี่ !</p>
+            <div>
+                <a href="#menu">
+                    <button type="button"><span></span>OUR MENU</button>
+                </a>
+            </div>
+        </div>
+    </div>
+    
+
+     <!-- หน้าสินค้าขายดี -->
+      <div class="bestseller">
+        <h1> สินค้าขายดีสัปดาห์นี้ <br></h1>
+        <p> (Toffee Cake) <br>
+            หวานหอมจากซอสท๊อฟฟี่เคลือบด้านบน <br>
+            ซึ่งทำจากน้ำตาลคาราเมล เนย และครีม <br>
+            ตัวเค้กมักมีส่วนผสมของแป้ง น้ำตาล เนย ไข่ <br>
+            และบางครั้งอาจมีถั่วหรือผลไม้แห้งผสมเข้าไป <br>
+            <br>
+            เค้กท๊อฟฟี่ได้รับความนิยมเพราะรสชาติ <br>
+            หวานมันและเนื้อสัมผัสที่เหนียวนุ่ม<br>
+            เป็นขนมที่เหมาะสำหรับเสิร์ฟในงานเลี้ยง<br>
+            หรือทานคู่กับเครื่องดื่มร้อนๆ เช่น กาแฟหรือชา <br>
+            ราคา 25 / 50 / 100 บาท </p>
+         <img src="img/toffee.jpg" class="toffee">
+         </div>
+        </div>
+<!-- จบหน้าสินค้าขายดี -->
+
+<!-- หน้าเมนู -->
+<div id="menu" class="pagemenu">
+    <h1>THE MENU <br></h1>
+    <div class="card-menu">
+        <a href="sweet.html" class="card bg1">
+            <h2>Sweet</h2>
+        </a>
+        <a href="savory.html" class="card bg2">
+            <h2>Savory</h2>
+        </a>
+        <a href="drink.html" class="card bg3">
+            <h2>Drink</h2>
+        </a>
+    </div>
+</div>
+
+<!-- หน้าเมนู -->
+
+<!-- หน้าโปรโมชั่น -->
+<div id="pro" class="pagepromotion">
+    <h1>PROMOTIONS<br></h1>
+    
+    <div class="slider-container">
+        <input type="radio" name="slider" id="slide1" checked>
+        <input type="radio" name="slider" id="slide2">
+        
+        <div class="slides">
+            <div class="slide">
+                <img src="img/pro1.jpg" alt="Image 1">
+            </div>
+            <div class="slide">
+                <img src="img/pro2.jpg" alt="Image 2">
+            </div>
+            
+        </div>
+
+        <div class="prev-next">
+            <label for="slide1" class="prev">&#10094;</label>
+            <label for="slide2" class="next">&#10095;</label>
+        </div>
+    </div>
+</div>
+<!-- หน้าโปรโมชั่น -->
+
+<!-- หน้าเกี่ยวกับ -->
+<div id="us" class="centered-text">
+    <h1>ABOUT US</h1>
+<div class="map">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30999.460300896193!2d100.507056125198!3d13.782940322574811!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30e299c014490eff%3A0x8ce8124f5967d9bd!2z4LmB4LiB4LmJ4Lin4LmA4LiI4LmJ4Liy4LiI4Lit4Lih4LmA4Lia4LmA4LiB4Lit4Lij4Li14LmI!5e0!3m2!1sth!2sth!4v1725190322312!5m2!1sth!2sth" 
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+
+    <div class="text-content">
+        <div class="text-block">
+            <strong>ที่อยู่</strong><br>
+            1 ถนน อู่ทองนอก แขวงดุสิต <br>
+            เขตดุสิต กรุงเทพมหานคร 10300
+        </div>
+        <div class="text-block">
+            <strong>วันเวลาเปิด - ปิด</strong><br>
+            วันจันทร์ - วันศุกร์ 06:00 น. - 16:00 น.<br>
+            วันเสาร์ - วันอาทิตย์ 07:00 น. - 16:00 น.
+        </div>
+    </div>
+</div>
+</div>
+
+<!-- จบหน้าเกี่ยวกับ -->
+
+<!-- หน้าติดต่อ -->
+<div id="contact" class="container">
+    <img src="img/logo2.png" class="logo1" alt="โลโก้">
+    <h1>CONTACT US</h1>
+    <div class="contact-content">
+        <div class="left">อาภัสรา พิมพ์อักษร (ทีม)<br>
+            Phone : 0929491589<br>
+            Email : s65122250055@ssru.ac.th<br>
+          </div>
+          <div class="center-info">
+            สำนักงานใหญ่<br>
+            Phone:0951559444<br>
+            LINE :okbakerycupcake <br>
+          </div>
+          <div class="right">ณัชชา หะยะมิน (ซาย) <br>
+            Phone : 0934909457<br>
+            Email : s65122250046@ssru.ac.th<br>
+            </div>
+    </div>
+</div>
+<!-- ส่วนท้าย -->
+<footer class="footer">
+    <div class="footer-container">
+      <img src="img/logo2.png" alt="Logo" class="footer-logo"/>
+      <div class="footer-content">
+        <p class="contact-us">ติดต่อเรา</p>
+        <div class="footer-images">
+          <img src="img/Ig.png" alt="Instagram" />
+          <img src="img/Facebook.png" alt="Facebook" />
+          <img src="img/LINE.png" alt="LINE" />
+        </div>
+        <p class="address">
+          ที่อยู่: 1 ถนน อู่ทองนอก แขวงดุสิต เขตดุสิต กรุงเทพมหานคร 10300
+        </p>
+        <p class="copyright">
+          Copyright &copy; กลุ่มนักศึกษาวิทยาการคอมพิวเตอร์ 2024
+        </p>
+      </div>
+      <div class="footer-links">
+        <p><a href="#menu" style="color: white; text-decoration: none;">เมนู</a></p>
+        <p><a href="#pro" style="color: white; text-decoration: none;">โปรโมชั่น</a></p>
+        <p><a href="#us" style="color: white; text-decoration: none;">เกี่ยวกับเรา</a></p>
+        <p><a href="#contact" style="color: white; text-decoration: none;">ติดต่อเรา</a></p>
+      </div>
+      <div class="footer-hours">
+        <p>วันเวลาเปิด - ปิด</p>
+        <p>วันจันทร์ - วันศุกร์: 06:00 น. - 16:00 น.</p>
+        <p>วันเสาร์ - วันอาทิตย์: 07:00 น. - 16:00 น.</p>
+      </div>
+    </div>
+  </footer>
+<!-- สิ้นสุดส่วนท้าย -->
+
+</body>
+</html>

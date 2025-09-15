@@ -1,0 +1,558 @@
+*{
+    margin: 0;
+    padding: 0;
+    font-family: 'Times New Roman', Times, serif;
+}
+.Home {
+    width: 100%;
+    height: 100vh;
+    background-image: url(img/bg.png);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+ .navbar {
+    width: 100%;
+    margin: auto;
+    padding: 20px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #9c4b28;
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1;
+}
+
+.logo {
+    width: 150px;
+    padding: 0 50px; /* เพิ่มพื้นที่ด้านซ้ายและขวาของโลโก้ */
+    cursor: pointer;
+}
+.navbar ul {
+    display: flex;
+    list-style-type: none;
+}
+.navbar ul li {
+    list-style: none;
+    display: inline-block;
+    margin: 0 20px;
+    position: relative;
+}
+.navbar ul li a {
+    text-decoration: none;
+    color: #ffffff;
+    text-transform: uppercase;
+}
+.navbar ul li::after {
+    content: '';
+    height: 3px;
+    width: 0%;
+    background: #fdfdfd;
+    position: absolute;
+    left: 0;
+    bottom: -5px;
+    transition: 0.5s;
+}
+.navbar ul li:hover::after {
+    width: 100%;
+}
+
+.navbar ul .dropdown {
+    position: absolute;
+    width: 180px;
+    height: 140px;
+    background-color: #9c4b28;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+    opacity: 0;
+    z-index: -1; 
+    transform: translateY(10px);
+    transition: all 0.5s ease;
+    display: block;
+}
+
+.navbar ul li:hover .dropdown {
+    display: block;
+    opacity: 0.8;
+    z-index: 999;
+    transform: translateY(0);
+}
+
+.dropdown li {
+    list-style: none;
+    padding: 10px 20px;
+}
+
+.dropdown li a {
+    color: #fff;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: block;
+}
+.content {
+    width: 100%;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    text-align: center;
+    color: #9c4b28;
+}
+.content h1 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 70px;
+    margin-top: 40px;
+    color: #9c4b28;
+}
+.content p {
+    font-family: Taviraj;
+    margin: 20px auto;
+    font-weight: bold;
+    line-height: 25px;
+}
+button {
+    width: 200px;
+    padding: 15px 0;
+    text-align: center;
+    margin: 20px 10px;
+    border-radius: 25px;
+    font-weight: bold;
+    border: 3px solid #9c4b28;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+span {
+    background: #9c4b28;
+    height: 100%;
+    width: 0%;
+    border-radius: 25px;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    z-index: -1;
+    transition: 0.5s;
+}
+button:hover span {
+    width: 100%;
+}
+button:hover {
+    border: none; 
+}
+
+/* หน้าสินค้าขายดี */
+.bestseller {
+    width: 100%;
+    height: 100vh;
+    background-image: url(img/bgseller.png);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.bestseller h1 {
+    position: absolute;
+    font-size: 50px;
+    font-family: Taviraj;
+    color: #9c4b28; 
+    left: 200px;
+    top: 0px;
+}
+
+.bestseller  p {
+    position: absolute;
+    font-size: 20px;
+    font-family: Taviraj;
+    color: #9c4b28;
+    left: 200px;
+    top: 220px;
+
+}
+.toffee {
+    position: absolute;
+    border-radius: 25px;
+    width: 500px;
+    height: 500px;
+    top: 120px;
+    left: 800px;
+}
+
+
+/* หน้าเมนู */
+.pagemenu {
+    width: 100%;
+    height: 100vh;
+    background-image: url(img/bgthemenu.png);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+.pagemenu h1 {
+    position: relative;
+    font-family: 'Times New Roman', Times, serif;
+    color: #9c4b28;
+    font-size: 50px;
+    text-align: center;
+    top: 120px;
+}
+.card-menu {
+    display: flex;
+    justify-content: center; /* จัดให้อยู่กลางแนวนอน */
+    align-items: center; /* จัดให้อยู่กลางแนวตั้ง */
+    gap: 80px; /* ใช้ gap แทน grid-gap */
+    width: 100%;
+    height: 100vh;
+    position: relative;
+}
+
+.card-menu .card {
+    background-color: #ffd1bb;
+    width: 250px;
+    height: 350px;
+    border-radius: 80px;
+    background-position: top center;
+    background-position-y: -25px;
+    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+    transition: all 0.3s ease-in-out;
+    position: relative;
+}
+
+.bg1 {
+    background-image: url(img/cake.png);
+}
+
+.bg2 {
+    background-image: url(img/savory.png);
+    
+}
+
+.bg3 {
+    background-image: url(img/drink.png);
+}
+
+.card-menu .card h2 {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%); /* จัดข้อความให้อยู่กลางการ์ด */
+    margin: 0;
+    text-align: center;
+    color: #9c4b28;
+    font-size: 40px;
+}
+
+.card:hover {
+    transform: translateY(-15px);
+}
+
+.card-menu:hover >:not(:hover) {
+    opacity: 0.5;
+}
+
+/* หน้าโปโมชั่น */
+.pagepromotion {
+    background-color: #ffd1bb;
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.pagepromotion h1 {
+    font-family: 'Times New Roman', Times, serif;
+    color: #9c4b28;
+    font-size: 50px;
+    text-align: center;
+    margin-top: 120px;
+    margin-bottom: 40px;
+}
+
+.slider-container {
+    position: relative;
+    max-width: 1000px;
+    margin: auto;
+    overflow: hidden;
+}
+
+.slides {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.slide {
+    min-width: 100%;
+    box-sizing: border-box;
+    display: flex;            /* Make slide a flex container */
+    align-items: center;      /* Center vertically */
+    justify-content: center;  /* Center horizontally */
+}
+
+.slide img {
+    width: 80%;
+    height: auto;
+    
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+#slide1:checked ~ .slides {
+    transform: translateX(0%);
+}
+
+#slide2:checked ~ .slides {
+    transform: translateX(-100%);
+}
+
+#slide3:checked ~ .slides {
+    transform: translateX(-200%);
+}
+
+.prev-next {
+    position: absolute;
+    top: 50%;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    transform: translateY(-50%);
+}
+
+.prev, .next {
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+    padding: 16px;
+    user-select: none;
+    border-radius: 50%;
+}
+
+.prev {
+    left: 10px;
+}
+
+.next {
+    right: 10px;
+}
+
+.prev:hover, .next:hover {
+    background-color: #9c4b28;
+}
+
+
+
+/* หน้าแผนที่ */
+.centered-text {
+    width: 100%;
+    height: 100vh;
+    background-image: url(img/aboutus.png);
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+.centered-text h1 {
+    font-family: 'Times New Roman', Times, serif;
+    color: #9c4b28;
+    font-size: 50px;
+    text-align: center;
+    margin-top: 120px;
+    margin-bottom: 40px;
+}
+
+.map {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start; /* จัดให้ข้อความและแผนที่อยู่ด้านบน */
+    width: 95vw;
+    height: 60vh;
+    margin-top: 2vh;
+}
+
+iframe {
+    border: 1px solid #9c4b28;
+    width: 60vw;
+    height: 60vh;
+    margin-left: 50px;
+    
+}
+
+.text-content {
+    flex: 1;
+    margin-left: 2vw;
+    font-size: 1.5vw;
+    font-family: 'Trirong', serif;
+    color: #9c4b28;
+    line-height: 1.6;
+    margin-left: 40px;
+}
+
+.text-block {
+    margin-bottom: 2vh; /* สร้างระยะห่างระหว่างบล็อกข้อความ */   
+}
+
+
+/* หน้าติดต่อ */
+.container {
+    width: 100%;
+    height: 100vh;
+    background-image: url(img/contaceus.png);
+    background-size: cover;
+    background-position: center;
+    position: relative; /* เพื่อให้ลูกๆสามารถใช้ top ได้ */
+}
+
+.logo1 {
+    width: 300px;
+    top: 120px;
+    display: block;
+    margin: 0 auto; /* จัดให้อยู่ตรงกลางแนวนอน */
+    max-width: 100%; /* ป้องกันไม่ให้โลโก้ใหญ่เกินไป */
+    height: auto;
+    position: relative; /* จัดการตำแหน่งของโลโก้จากด้านบน */
+}
+
+.contact-content {
+    display: flex;
+    flex-direction: row; /* จัดเรียงลูกในแนวนอน */
+    justify-content: space-between; /* กระจายพื้นที่ว่างระหว่างลูก */
+    align-items: flex-start; /* จัดตำแหน่งให้อยู่ที่ด้านบน */
+    padding: 0 20px; /* เพิ่มพื้นที่ด้านข้าง */
+}
+
+.contact-content > div {
+    flex: 1; /* ให้แต่ละบล็อกขยายเต็มพื้นที่ */
+    text-align: center; /* จัดข้อความในบล็อกให้อยู่กลาง */
+    margin: 0 10px; /* เพิ่มพื้นที่ระหว่างบล็อก */
+}
+
+.left, .right {
+    color: white; /* เปลี่ยนสีข้อความให้เด่นบนพื้นหลัง */
+    padding: 10px; /* เพิ่ม padding ให้กับข้อความ */
+    position: relative; /* ใช้ตำแหน่งที่สัมพันธ์ */
+
+  }
+
+.left {
+    margin-left: 300px; /* ขยับข้อความซ้ายเข้ามาทางด้านใน */
+    margin-bottom: 200px; /* ขยับข้อความลงมา */
+    text-align: left; /* จัดข้อความทางซ้ายให้ชิดขอบซ้าย */
+    color: #ffd1bb;
+    font-size: 20px;
+    top: 80px;
+  }
+
+.right {
+    margin-right: 300px; /* ขยับข้อความขวาเข้ามาทางด้านใน */
+    margin-bottom: 200px; /* ขยับข้อความลงมา */
+    text-align: left; /* จัดข้อความทางขวาให้ชิดขอบขวา */
+    color: #ffd1bb;
+    font-size: 20px;
+    top: 80px;
+}
+.center-info {
+    color: #ffd1bb; /* ใช้สีเดียวกับข้อความกลาง */
+    margin: 10px 0; /* เพิ่มระยะห่างระหว่างบรรทัด */
+    font-size: 20px;
+    text-align: left;
+  }
+h1 {
+    font-family: 'Times New Roman', Times, serif;
+    color: #ffd1bb;
+    font-size: 30px;
+    text-align: center;
+    margin-top: 150px; /* ระยะห่างจากด้านบนเพื่อให้ไม่กระทบกับบล็อกที่อยู่ด้านล่าง */
+    margin-bottom: 40px;
+}
+
+
+.footer {
+    width: 85%;
+    margin: auto;
+    padding: 20px 0px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #9c4b28;
+    height: 60px;
+    width: 100%;
+    right: 0;
+    z-index: 1;
+    bottom: 0;
+    }
+
+  .footer-logo {
+    width: 150px;
+    padding: 0 50px; /* เพิ่มพื้นที่ด้านซ้ายและขวาของโลโก้ */
+    cursor: pointer;
+  }
+
+  .footer-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-images {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin: 8px 0;
+  }
+
+  .footer-images img {
+    height: 20px;
+    width: auto;
+  }
+
+  .contact-us, .address, .copyright, .hours {
+    margin: 20;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  
+  
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end; 
+    font-size: 14px;
+    margin-right: 60px; 
+  }
+
+  .footer-links p {
+    margin: 4px 0;
+  }
+
+  .footer-hours {
+    text-align: right; 
+    font-size: 14px;
+    margin-right: 20px;
+  }
+
+  .footer-container {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;
+    width: 120%;
+  }
+
+
+
+
+
+
+
